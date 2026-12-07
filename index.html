@@ -1,0 +1,95 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Attendance System</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1 id="schoolName">School Attendance</h1>
+        <p>QR Code Attendance Management</p>
+    </header>
+
+    <main>
+        <section id="loginSection">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" autocomplete="username" required placeholder="Enter your email">
+
+                <label for="password">Password</label>
+                <input type="password" id="password" autocomplete="current-password" required placeholder="Enter your password">
+
+                <button type="submit">Login</button>
+            </form>
+            <p id="loginMessage" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="dashboard" hidden>
+            <h2>Dashboard</h2>
+            <p>Welcome, <span id="userName">User</span></p>
+            <p>Role: <span id="userRole">Unknown</span></p>
+            <p>Date: <span id="todayDate"></span></p>
+
+            <section id="teacherDashboard" hidden>
+                <h3>Teacher Controls</h3>
+                <label for="classId">Class ID</label>
+                <input type="text" id="classId" placeholder="Enter assigned class ID">
+
+                <label for="sessionNumber">Attendance Session</label>
+                <select id="sessionNumber">
+                    <option value="1">Session 1</option>
+                    <option value="2">Session 2</option>
+                    <option value="3">Session 3</option>
+                    <option value="4">Session 4</option>
+                </select>
+
+                <button id="startSessionButton" type="button">Start Session</button>
+                <button id="generateQRButton" type="button">Generate QR Code</button>
+                <div id="qrCode"></div>
+                <p id="qrCountdown" role="status"></p>
+                <button id="closeSessionButton" type="button">Close Session</button>
+            </section>
+
+            <section id="studentDashboard" hidden>
+                <h3>Student Attendance</h3>
+                <button id="scanQRButton" type="button">Scan / Open Attendance QR</button>
+                <p id="gpsStatus" role="status"></p>
+                <p id="attendanceMessage" role="status"></p>
+
+                <div id="qrScanner" hidden>
+                    <label for="qrToken">Attendance QR Token</label>
+                    <input id="qrToken" type="text" autocomplete="off" placeholder="Enter attendance token">
+                    <button id="submitAttendanceButton" type="button">Verify Location and Mark Attendance</button>
+                </div>
+            </section>
+
+            <section id="adminDashboard" hidden>
+                <h3>Administrator</h3>
+                <p>Administrator controls require secure server-side authorization.</p>
+            </section>
+
+            <section id="attendanceHistorySection">
+                <h3>My Attendance History</h3>
+                <div id="attendanceHistory">Sign in to view your authorized records.</div>
+            </section>
+
+            <button id="logoutButton" type="button">Logout</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>School QR Attendance System</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

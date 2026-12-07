@@ -1,0 +1,130 @@
+CSS
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172033;
+}
+
+header {
+    background: #123d68;
+    color: white;
+    padding: 22px 16px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: 25px;
+}
+
+header p {
+    margin: 0;
+}
+
+main {
+    width: 100%;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 0 12px;
+}
+
+section {
+    background: white;
+    padding: 18px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+h2, h3 {
+    color: #123d68;
+}
+
+label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 16px;
+    background: white;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    opacity: 0.8;
+}
+
+#closeSessionButton {
+    background: #b42332;
+}
+
+#logoutButton {
+    background: #475569;
+}
+
+#qrCode {
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    overflow-wrap: anywhere;
+}
+
+#qrCode img,
+#qrCode canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+#loginMessage,
+#gpsStatus,
+#attendanceMessage,
+#qrCountdown {
+    overflow-wrap: anywhere;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (min-width: 600px) {
+    main {
+        margin-top: 30px;
+    }
+
+    section {
+        padding: 24px;
+    }
+}
